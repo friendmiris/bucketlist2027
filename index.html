@@ -278,7 +278,6 @@ li{grid-template-columns:70px 1fr auto auto 44px;padding-left:24px}
 .cheer i{width:22px;height:22px;margin-right:8px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(transparent 62%,#ff9a4a 62%);transition:all .6s var(--spring)}
 .cheer[aria-pressed=true] i{background:radial-gradient(circle at 50% 35%,#fffbe6,#ffcb57 55%,#ff7a3a);box-shadow:0 0 18px 3px rgba(255,180,70,.8);transform:scale(1.12)}
 .cheer .cn{margin-left:5px;font-variant-numeric:tabular-nums}
-.wd{min-height:44px;color:#d3a9b9;font-size:15px;font-weight:600;padding:0 4px}
 .center{text-align:center;margin-top:20px}
 .center button{height:52px;padding:0 30px;border-radius:99px;font-weight:700;color:var(--gold);border:1px solid transparent;background:var(--glass) padding-box,var(--edge) border-box}
 .wide2{width:min(720px,calc(100vw - 32px))}
@@ -439,7 +438,7 @@ button.tt:hover{color:#ffd88f}
 </section>
 
 <section class="list" id="list"><div id="dusk" aria-hidden="true"><i></i></div><div class="wrap" id="wallW" hidden>
-  <div class="head"><div><h2><span data-t="wList"></span></h2><p class="note" data-t="wNote"></p></div><div id="wDial"></div></div>
+  <div class="head"><div><h2><span data-t="wList"></span></h2></div><div id="wDial"></div></div>
   <div class="filter" id="wf"></div><div class="wg" id="wg"></div>
   <div class="empty" id="wEmpty" hidden><p data-t="wEmpty"></p></div>
   <div class="center"><button id="wMore" data-t="wMore" hidden></button></div>
@@ -537,7 +536,7 @@ var DEF={
  namePh:['이름 칸 안내','이름'],t1:['개수 앞','쏘아 올린 소원'],t2:['개수 사이','개, 이룬 소원'],t3:['개수 끝','개'],allF:['전체 보기','전체'],any:['달을 안 정했을 때','언제든'],mon:['달 뒤에 붙는 글','월'],
  anon:['이름 없이 공유했을 때','친구'],poster:['이름 없는 이미지 제목','{y} 버킷리스트'],more:['이미지에 다 못 넣었을 때 ({n}은 숫자)','그리고 {n}개 더'],dClose:['이미지 창 닫기','닫기'],dSave:['이미지 창 저장','저장하기'],
  mNeed:['알림: 빈칸으로 눌렀을 때','하고 싶은 일을 먼저 적어 주세요'],mNone:['알림: 소원이 없을 때','소원을 하나 이상 적어 주세요'],mDel:['알림: 지웠을 때','소원을 지웠어요'],undo:['되돌리기 버튼','되돌리기'],
- wTitle:['함께 보기: 탭 제목','함께 보는 {y} 버킷리스트'],wH1:['함께 보기: 큰 제목','모두의 소원을 한 하늘에'],wHow:['함께 보기: 설명 ({n}은 지금 개수, {g}는 목표)','지금까지 {n}개, {g}개가 모이면 해가 다 떠올라요'],wPh:['함께 보기: 입력칸 안내','{y}년에 이루고 싶은 소원'],wName:['함께 보기: 이름 칸','이름'],wList:['함께 보기: 목록 제목','모두의 {y}년'],wNote:['함께 보기: 안내','적은 소원은 누구나 볼 수 있어요. 연락처나 개인정보는 적지 마세요.'],wCheer:['함께 보기: 응원 버튼','응원'],wAnon:['함께 보기: 이름이 없을 때','누군가'],wDel:['함께 보기: 내 글 지우기','지우기'],wMore:['함께 보기: 더 보기','더 보기'],wEmpty:['함께 보기: 비었을 때','첫 소원의 주인공이 되어 주세요'],wSoon:['함께 보기: 준비 중일 때','곧 열려요. 조금만 기다려 주세요'],wClosed:['함께 보기: 마감했을 때','지금은 새 소원을 받지 않아요'],wWait:['함께 보기: 승인을 기다릴 때','확인을 거친 뒤 모두에게 보여요'],
+ wTitle:['함께 보기: 탭 제목','함께 보는 {y} 버킷리스트'],wH1:['함께 보기: 큰 제목','모두의 소원을 한 하늘에'],wHow:['함께 보기: 설명 ({n}은 지금 개수, {g}는 목표)','지금까지 {n}개, {g}개가 모이면 해가 다 떠올라요'],wPh:['함께 보기: 입력칸 안내','{y}년에 이루고 싶은 소원'],wName:['함께 보기: 이름 칸','이름'],wList:['함께 보기: 목록 제목','모두의 {y}년'],wCheer:['함께 보기: 응원 버튼','응원'],wAnon:['함께 보기: 이름이 없을 때','누군가'],wMore:['함께 보기: 더 보기','더 보기'],wEmpty:['함께 보기: 비었을 때','첫 소원의 주인공이 되어 주세요'],wSoon:['함께 보기: 준비 중일 때','곧 열려요. 조금만 기다려 주세요'],wClosed:['함께 보기: 마감했을 때','지금은 새 소원을 받지 않아요'],wWait:['함께 보기: 승인을 기다릴 때','확인을 거친 뒤 모두에게 보여요'],
  edOn:['편집 버튼','편집'],edOff:['편집 끝내기 버튼','완료'],
  vList:['목록으로 보기 버튼','목록'],vCal:['달력으로 보기 버튼','달력'],calAdd:['달력 칸에 적기 버튼','적기'],when:['달 고르는 창 제목','언제 할까요?'],carry:['지난해 소원 가져오기 버튼','못 이룬 소원 가져오기'],
  i_trip:['추천 소원: 분야 1 (한 줄에 하나)','혼자 기차 타고 바다 보러 가기\n가 본 적 없는 도시에서 일주일 살기\n한라산 정상에서 컵라면 먹기\n별이 쏟아지는 곳에서 캠핑하기'],
@@ -1042,21 +1041,29 @@ function shoot(k,o){
 function show(n,gap,wait){var ks=Object.keys(KINDS);for(var i=0;i<n;i++)shoot(ks[Math.floor(Math.random()*6)],{delay:(wait||0)+i*gap,big:1+Math.random()*.45})}
 /* 적은 소원을 불꽃 글씨로 */
 var hush=0;
-function writeSky(text,k){
+/* 넓은 화면은 한 줄로 크게, 좁은 화면은 이름을 다음 줄에 */
+function wishLine(t,n){return!n?t:W>720?n+': '+t:t+'\n'+n}
+function writeSky(text,k,quick){
   if(still)return;
-  var c=document.createElement('canvas'),x=c.getContext('2d'),room=Math.max(70,hy-D.h-84),f=Math.min(70,room*.5,W*.13),L;
+  var c=document.createElement('canvas'),x=c.getContext('2d'),room=Math.max(70,hy-D.h-84),f=Math.min(78,room*.62,W*.13),L;
   for(;;f-=2){x.font='600 '+f+'px '+FONT;L=[].concat.apply([],text.split('\n').map(function(t){return wrapText(x,t,W*.88)}));if(f<=17||(L.length<=3&&L.length*f*1.25<=room))break}
   L=L.slice(0,5);var lh=f*1.25,wd=Math.ceil(W*.92),ht=Math.ceil(L.length*lh+f*.4),sc=2;c.width=wd*sc;c.height=ht*sc;x.scale(sc,sc);
   x.font='600 '+f+'px '+FONT;x.textAlign='center';x.fillStyle='#fff';L.forEach(function(l,i){x.fillText(l,wd/2,f+i*lh)});
   var d=x.getImageData(0,0,c.width,c.height).data,pts=[],st=1;
   for(var y=0;y<c.height;y+=st)for(var i=0;i<c.width;i+=st)if(d[(y*c.width+i)*4+3]>150)pts.push([i/sc,y/sc]);
-  var max=W<720?1700:2600;for(i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=pts[i];pts[i]=pts[j];pts[j]=z}pts.length=Math.min(pts.length,max);
+  var max=quick?(W<720?1400:2000):(W<720?1700:2600);for(i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=pts[i];pts[i]=pts[j];pts[j]=z}pts.length=Math.min(pts.length,max);
   var X=W/2,Y=76+room/2,ox=X-wd/2,oy=Y-ht/2,col=HOT[k];
-  hush=performance.now()+6400;
+  hush=performance.now()+(quick?3900:6400);
   if(g2){
-    var t=comet(fT(),X,X,Y);bloom(k,t,X,Y,Math.min(W*.38,H*.34),0);em.style.opacity=.12;clearTimeout(writeSky.t);writeSky.t=setTimeout(function(){em.style.opacity=1},6600);
-    pts.forEach(function(p,i){P(t+.05,X,Y,ox+p[0],oy+p[1],rnd(4.9,5.6),i%5===0?DUO[k][0]:'#fff0c8',{c2:i%2?'#ffc65c':DUO[k][0],kd:3,s:f>34?2.5:2,k:1,g:0})});
-    [.13,.87,.3,.7].forEach(function(u,i){var x=W*u,y=skyY();bloom(k,comet(t+4.1+i*.2,x,x,y),x,y,gR(1.1),[5,5,1,1][i])});
+    var t=comet(fT(),X,X,Y);bloom(k,t,X,Y,Math.min(W*.38,H*.34),0);em.style.opacity=.16;clearTimeout(writeSky.t);writeSky.t=setTimeout(function(){em.style.opacity=1},6600);
+    pts.forEach(function(p,i){P(t+.05,X,Y,ox+p[0],oy+p[1],quick?rnd(3.9,4.3):rnd(4.9,5.6),i%5===0?DUO[k][0]:'#fff0c8',{c2:i%2?'#ffc65c':DUO[k][0],kd:3,s:f>34?2.5:2,k:1,g:0})});
+    /* 글씨 양옆에서 함께 터진다: 자리가 좁으면 글씨 아래쪽 양 끝에서 */
+    x.font='600 '+f+'px '+FONT;
+    var tw=L.reduce(function(m,l){return Math.max(m,x.measureText(l).width)},0),gap=(W-tw)/2,narrow=gap<110,ks=Object.keys(KINDS),low=Math.min(hy-D.h*.35,Y+ht/2+W*.1);
+    for(var n=0,N=quick?3:4;n<N;n++)[-1,1].forEach(function(s){
+      var w=narrow?W*rnd(.02,.17):gap*rnd(.28,.66),px=s<0?w:W-w,py=narrow?rnd(low,low+40):rnd(95,Math.max(120,hy-D.h*.8)),kk=n?ks[Math.floor(Math.random()*6)]:k;
+      bloom(kk,comet(fT()+n*1.15+rnd(0,.12),px+s*-W*.03,px,py),px,py,narrow?W*rnd(.15,.21):Math.min(gR(1),gap*.75),n?undefined:0);
+    });
     return wake();
   }
   rocket(X,X,Y,function(){
@@ -1468,7 +1475,7 @@ $('oneX').onclick=function(){cur=null;$('sheet').hidden=true;mark()};
 $('one').oninput=function(){if(cur)setT(cur,this.value)};
 document.addEventListener('click',function(e){
   if(!editing)return;if(e.target.closest('.bar,dialog,#bAdm'))return;
-  if(e.target.closest('.wx,.del,.xx,.chk,.years,.add,.tt,.txt,#bEd,.when,.wd,.cheer'))return;
+  if(e.target.closest('.wx,.del,.xx,.chk,.years,.add,.tt,.txt,#bEd,.when,.cheer'))return;
   var sw=e.target.closest('#seg button,.filter button');if(sw&&sw.getAttribute('aria-pressed')!=='true')return;
   var t=e.target.closest('[data-t]'),k=t&&t.dataset.t;
   if(e.target.closest('#count'))k=innerWidth>720?'day':'dayS';
@@ -1529,7 +1536,7 @@ $('aSave').onclick=function(){
 };
 $('aOut').onclick=function(){if(tok)rpc('logout',{p_token:tok}).catch(function(){});setTok('');edMode(false)};
 /* ── 함께 보는 버전: 모두의 소원이 한 하늘에 뜬다 ── */
-var WALL=[],wTotal=0,wOn=null,wQ=[],wLast=0,wFull=0,wMore=false,wBusy=false,wFil='all',wNew={};
+var WALL=[],wTotal=0,wOn=null,wQ=[],wFull=0,wMore=false,wBusy=false,wFil='all',wNew={};
 function getJ(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}}
 function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function wGoal(){return+TXT.wgoal||100}
@@ -1559,7 +1566,7 @@ function wallGet(full){
   }).catch(function(e){if(wOn===null){wOn=false;wallRender()}}).then(function(){wBusy=false});
 }
 function wallCard(x){
-  var a=el('article','wc'),f=el('div','wf'),who=el('span','who'),b=el('button','cheer'),done=getJ('bucket-cheer')[x.id],key=getJ('bucket-wall')[x.id];
+  var a=el('article','wc'),f=el('div','wf'),who=el('span','who'),b=el('button','cheer'),done=getJ('bucket-cheer')[x.id];
   a.dataset.id=x.id;a.style.setProperty('--c',KINDS[x.k].c);
   who.append(icon(x.k));if(x.n)who.append(el('b','',x.n));else who.append(tx1('wAnon'));
   b.innerHTML='<i></i>';b.append(tx1('wCheer'),' ',el('span','cn',x.c));b.setAttribute('aria-pressed',!!done);
@@ -1580,8 +1587,7 @@ function wallCard(x){
         setTimeout(function(){if(!back)rpc('wall_set',{p_token:t0,p_id:x.id,p_status:'del'}).catch(function(){})},6500);
       },function(e){xb.disabled=false;toast(/unauthorized/.test(e.message)?'로그인이 끝났어요. 다시 로그인해 주세요':NET)});
     };a.append(xb);
-  }else if(key){var d=el('button','wd',T('wDel'));d.dataset.t='wDel';d.onclick=function(){
-    d.disabled=true;rpc('wall_remove',{p_id:x.id,p_key:key}).then(function(){WALL=WALL.filter(function(y){return y!==x});wTotal=Math.max(0,wTotal-1);var m=getJ('bucket-wall');delete m[x.id];setJ('bucket-wall',m);wallRender();toast(T('mDel'))},function(){d.disabled=false;toast(NET)})};f.append(d)}
+  }
   if(wNew[x.id]){delete wNew[x.id];a.animate([{opacity:0,transform:'translateY(-50px) scale(.7)',filter:'brightness(3)'},{opacity:1,transform:'none',filter:'none'}],{duration:1100,easing:'cubic-bezier(.16,1,.3,1)'})}
   return a;
 }
@@ -1604,9 +1610,8 @@ function wallSend(v,k){
   f.disabled=true;
   rpc('wall_post',{p_year:YEAR,p_name:n,p_body:v,p_kind:k}).then(function(r){
     if(r.error){toast(r.error==='closed'?T('wClosed'):r.error==='private'?'전화번호나 사이트 주소는 적을 수 없어요':r.error==='words'?'다른 말로 바꿔 적어 주세요':r.error==='busy'?'지금 소원이 몰리고 있어요. 잠시 뒤 다시 눌러 주세요':'소원을 다시 확인해 주세요');return}
-    flyText($('wish'),v);$('wish').value='';writeSky(v+(n?'\n'+n:''),k);wLast=performance.now();
+    flyText($('wish'),v);$('wish').value='';writeSky(wishLine(v,n),k);
     if(r.status==='wait'){toast(T('wWait'));return}
-    var m=getJ('bucket-wall');m[r.id]=r.key;setJ('bucket-wall',m);
     if(!WALL.some(function(x){return x.id===r.id})){var x=wItem({id:r.id,s:r.seq,n:n,t:v,k:k,c:0});x.born=performance.now()+5200;wNew[x.id]=1;WALL.unshift(x);wTotal++;wallRender()}
   },function(){toast(NET)}).then(function(){f.disabled=false});
 }
@@ -1615,12 +1620,6 @@ function wallStart(){
   try{$('wn').value=localStorage.getItem('bucket-name')||''}catch(e){}
   wallGet(true);
   setInterval(function(){if(document.hidden||wOn===false)return;wallGet(performance.now()-wFull>60000)},5000);
-  /* 새로 올라온 소원부터, 없으면 지난 소원을 하나씩 하늘에 쓴다 */
-  setInterval(function(){
-    var t=performance.now();if(document.hidden||!visible||editing||t<hush+900)return;
-    var x=wQ.shift();if(!x&&WALL.length&&t-wLast>11000)x=WALL[Math.floor(Math.random()*Math.min(WALL.length,80))];
-    if(x){wLast=t;writeSky(x.t+(x.n?'\n'+x.n:''),x.k)}
-  },600);
 }
 /* 관리자: 올라온 소원 살피기 */
 function wallAdmin(){
@@ -1703,8 +1702,20 @@ resize();bench();resize();boot();wake();loadT();if(TG)wallStart();
 try{if(tok&&sessionStorage.getItem('b27go'))enter().catch(function(){});sessionStorage.removeItem('b27go')}catch(e){}
 document.fonts.load('800 100px '+FONT,'0123456789').then(function(){resize();sizeName();wake()}).catch(function(){});
 document.fonts.ready.then(sizeName);
-if(g2)opening(fT()+1.3);else show(10,330,1200);hush=performance.now()+6000;
-setInterval(function(){if(!visible||document.hidden||still||performance.now()<hush)return;if(g2){program(fT()+.05);wake()}else if(parts.length<900&&!jobs.length)show(2+Math.round(Math.random()*2),380)},2300);
+if(g2)opening(fT()+1.3);else show(10,330,1200);hush=performance.now()+4600;
+/* 폭죽마다 소원을 하나씩: 새로 올라온 것 먼저, 다음은 섞어서 차례로 */
+var bag=[];
+function nextWish(){
+  var L=TG?WALL:S.items,x=TG&&wQ.shift();if(x)return x;if(!L.length)return null;
+  bag=bag.filter(function(y){return L.indexOf(y)>=0});
+  if(!bag.length){bag=L.slice(0,120);for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=bag[i];bag[i]=bag[j];bag[j]=z}}
+  return bag.pop();
+}
+setInterval(function(){
+  if(!visible||document.hidden||editing||performance.now()<hush||(!TG&&!S.items.length)||(TG&&!WALL.length))return;
+  var x=nextWish();if(x)writeSky(wishLine(x.t,x.n),x.k,true);
+},250);
+setInterval(function(){if(!visible||document.hidden||still||performance.now()<hush||(!editing&&(TG?WALL:S.items).length))return;if(g2){program(fT()+.05);wake()}else if(parts.length<900&&!jobs.length)show(2+Math.round(Math.random()*2),380)},2300);
 })();
 </script>
 <noscript><p style="padding:80px 24px;text-align:center">이 페이지는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
