@@ -208,7 +208,25 @@ dialog p{margin-top:12px;font-size:16px;color:var(--soft)}
 .editing [data-t],.editing .count,.editing .field input:not([hidden]),.editing .name{outline:2px dashed rgba(255,207,115,.8);outline-offset:3px;cursor:pointer}
 .editing .kinds label{cursor:pointer}
 .editing [data-t].on{outline:3px solid #6ff5d8}
-.editing .list{padding-bottom:320px}
+.editing .list{padding-bottom:380px}
+.sty{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
+.sz{display:flex;align-items:center;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,220,160,.5)}
+.sz button{width:46px;font-size:22px}.sz button:disabled{opacity:.35}.sz output{min-width:52px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.sw{display:flex;align-items:center;gap:8px}
+.bar .sw button{width:32px;height:32px;min-height:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.bar .sw button[aria-pressed=true]{box-shadow:0 0 0 3px #2c1036,0 0 0 5px #6ff5d8}
+.sw input{width:40px;height:34px;padding:0;border:0;background:none;cursor:pointer}
+.ad #lP{margin-top:6px}
+.bar .line button:disabled{opacity:.4}
+@media (max-width:720px){
+  .bar{padding-top:8px;padding-inline:14px}
+  .bar>.line{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+  .bar>.line>*{flex:none}.bar>.line b{position:static;margin-right:0;font-size:15px}
+  .bar>.line .main{order:-3;padding:0 20px}.bar>.line #aUp{order:-2}.bar>.line #aOut{order:-1}.sw{order:3}
+  .bar>.line #aWho{display:none}
+  .sheet{padding-bottom:6px;margin-bottom:4px}.sheet textarea{margin-top:2px;padding:9px 13px;font-size:17px;line-height:1.35}
+  .sty{margin-top:8px;gap:4px 10px;justify-content:space-between}.sz button{width:40px}.sw{gap:7px}.bar .sw button{width:27px;height:27px}.sw input{width:32px}
+}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));translate:-50% 0;z-index:20;font-weight:650;padding:6px 24px;min-height:54px;border-radius:99px;display:flex;align-items:center;gap:16px;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(24px) scale(.94);transition:opacity .25s,visibility .25s,transform .5s var(--spring);max-width:calc(100vw - 28px);box-shadow:0 14px 50px rgba(6,0,14,.7)}
 .toast.on{opacity:1;visibility:visible;transform:none}
 .toast button{pointer-events:auto;color:var(--gold);font-weight:800;min-height:42px}
@@ -431,12 +449,13 @@ button.tt:hover{color:var(--d)}
   .tools{width:100%;justify-content:space-between}.tools .years{width:auto}
 }
 </style>
+<style id="ost"></style>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#hero" aria-label="맨 위로"><canvas id="logo"></canvas></a>
   <div class="count" id="count" data-c="1"></div>
-  <div class="acts"><button id="bImg"><span class="wide" data-t="bImg"></span><span class="slim" data-t="bImgS"></span></button><button id="bAdm" hidden>관리자</button></div>
+  <div class="acts"><button id="bImg"><span class="wide" data-t="bImg"></span><span class="slim" data-t="bImgS"></span></button><button id="bAdm" data-t="adm" hidden></button></div>
 </div></header>
 
 <main>
@@ -483,7 +502,7 @@ button.tt:hover{color:var(--d)}
   <div class="dlg"><button class="sub" id="dClose" data-t="dClose"></button><a class="main" id="dSave" download="bucketlist.png" data-t="dSave"></a></div></dialog>
 <dialog class="ad" id="dMon" aria-labelledby="mT"><form id="mF" autocomplete="off"><h2 id="mT"></h2><input id="mI" maxlength="60" aria-label="소원"><div class="mk kinds" id="mK" role="radiogroup" aria-label="분야"></div><p class="cap" data-t="when"></p><div class="mg" id="mG"></div><div class="dlg"><button type="button" class="bad" id="mD">지우기</button><button type="button" class="sub" data-x>닫기</button><button class="main" id="mS"></button></div></form></dialog>
 <dialog class="ad" id="dInst" aria-labelledby="iT"><div class="ihead"><img src="/icon-192.png" width="76" height="76" alt=""><h2 id="iT">바탕화면에 추가</h2></div><ol id="iS"></ol><div class="dlg"><button class="sub" data-x>닫기</button><button class="main" id="iGo" hidden></button></div></dialog>
-<dialog class="ad" id="dLogin" aria-labelledby="lT"><form id="fLogin"><h2 id="lT">관리자 로그인</h2>
+<dialog class="ad" id="dLogin" aria-labelledby="lT"><form id="fLogin"><h2 id="lT"></h2><p id="lP"></p>
   <input class="sr" tabindex="-1" aria-hidden="true" autocomplete="username" value="admin" readonly>
   <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" maxlength="72"><p class="err" role="alert"></p>
   <div class="dlg"><button type="button" class="sub" data-x>닫기</button><button class="main">들어가기</button></div></form></dialog>
@@ -504,8 +523,9 @@ button.tt:hover{color:var(--d)}
   <label for="wG">해가 다 뜨는 소원 개수</label><input id="wG" type="number" min="1" max="100000" inputmode="numeric"></div>
   <p>확인을 누른 뒤 저장까지 눌러야 모두에게 바뀌어요.</p><div class="dlg"><button class="main" data-x>확인</button></div></dialog>
 <dialog class="ad" id="dAll" aria-labelledby="aT"><h2 id="aT">전체 글</h2><div id="allBox"></div><div class="dlg"><button class="main" data-x>다 고쳤어요</button></div></dialog>
-<div class="bar" id="bar" hidden><div class="sheet" id="sheet" hidden><div class="line"><label for="one"></label><button id="oneX">확인</button></div><textarea id="one" rows="2" maxlength="300"></textarea></div>
-  <div class="line"><b id="aWho"></b><button id="bInst">바탕화면에 추가</button><button id="aGo"></button><button id="aWall">올라온 소원</button><button id="aSet" data-super>함께 보기 설정</button><button id="aYear" data-super>연도</button><button id="aAll" data-super>전체 글</button><button id="aPw">비밀번호<span class="wide"> 변경</span></button><button id="aUp" hidden>최고관리자로 들어가기</button><button id="aOut">나가기</button><button class="main" id="aSave" data-super disabled>저장</button></div></div>
+<div class="bar" id="bar" hidden><div class="sheet" id="sheet" hidden><div class="line"><label for="one"></label><button id="oneX">확인</button></div><textarea id="one" rows="2" maxlength="300"></textarea>
+  <div class="sty" id="sty"><div class="sz" role="group" aria-label="글씨 크기"><button id="zM" aria-label="작게">−</button><output id="zV"></output><button id="zP" aria-label="크게">+</button></div><div class="sw" id="sw" role="group" aria-label="글씨 색"></div><button id="oHide"></button><button id="oReset">처음대로</button></div></div>
+  <div class="line"><b id="aWho"></b><button id="bInst">바탕화면에 추가</button><button id="aGo"></button><button id="aWall">올라온 소원</button><button id="aSet" data-super>함께 보기 설정</button><button id="aYear" data-super>연도</button><button id="aAll" data-super>전체 글</button><button id="aPw">비밀번호<span class="wide"> 변경</span></button><button id="aUp"></button><button id="aOut">나가기</button><button class="main" id="aSave" data-super disabled>저장</button></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"><span></span><button hidden>되돌리기</button></div>
 
@@ -552,7 +572,7 @@ var DEF={
  foot:['맨 아래 안내','소원은 이 기기의 브라우저에만 저장돼요. 브라우저 기록을 지우면 함께 사라져요.'],
  guest:['공유받은 화면 제목 (이름 뒤)','의 버킷리스트'],mine:['공유받은 화면 버튼','나도 적어 보기'],tip:['이미지 창 안내','사진을 길게 눌러 저장할 수도 있어요'],
  ok:['알림: 이뤘을 때','이뤘어요! 해가 조금 더 떠올랐어요'],all:['알림: 모두 이뤘을 때','모두 이뤘어요! {y}년이 완성됐어요'],
- title:['브라우저 탭 제목','{y} 버킷리스트'],bImgS:['이미지 버튼 (휴대폰)','이미지'],
+ adm:['관리자 버튼','관리자'],title:['브라우저 탭 제목','{y} 버킷리스트'],bImgS:['이미지 버튼 (휴대폰)','이미지'],
  day:['맨 위 날짜 ({n}은 숫자)','{y}년 {n}일째'],dayS:['맨 위 날짜 (휴대폰)','{n}일째'],
  namePh:['이름 칸 안내','이름'],t1:['개수 앞','쏘아 올린 소원'],t2:['개수 사이','개, 이룬 소원'],t3:['개수 끝','개'],allF:['전체 보기','전체'],any:['달을 안 정했을 때','언제든'],mon:['달 뒤에 붙는 글','월'],
  anon:['이름 없이 공유했을 때','친구'],poster:['이름 없는 이미지 제목','{y} 버킷리스트'],more:['이미지에 다 못 넣었을 때 ({n}은 숫자)','그리고 {n}개 더'],dClose:['이미지 창 닫기','닫기'],dSave:['이미지 창 저장','저장하기'],
@@ -573,8 +593,29 @@ function siteYear(){var d=new Date(),c=TXT.year;return /^20\d\d$/.test(c)?+c:d.g
 var SITE=siteYear(),YEAR=SITE;
 function yy(){return String(YEAR).slice(2)}
 function T(k){return(TXT[k]||DEF[k][1]).split('{y}').join(YEAR)}
-function cleanT(o){var r={};if(o&&typeof o==='object'){Object.keys(DEF).forEach(function(k){if(typeof o[k]!=='string')return;var v=o.v===2?o[k]:o[k].split('2027').join('{y}');if(v.trim()&&v!==DEF[k][1])r[k]=v.slice(0,1000)});if(/^(dec|20\d\d)$/.test(o.year))r.year=o.year;if(/^(check|off)$/.test(o.wall))r.wall=o.wall;if(/^[1-9]\d{0,5}$/.test(o.wgoal))r.wgoal=o.wgoal}return r}
+/* 요소마다 정한 크기(z)·색(c)·숨김(h). 컴퓨터용과 휴대폰용 글은 모양을 함께 쓴다 */
+var SAME={dayS:'day',bImgS:'bImg',idea2:'idea',edOff:'edOn'};
+function sk(k){return SAME[k]||k}
+function cleanS(o){
+  var r={},n=0;if(!o||typeof o!=='object')return null;
+  Object.keys(DEF).forEach(function(k){var v=o[k],q={};if(!v||typeof v!=='object'||SAME[k])return;
+    if(v.z>=50&&v.z<=200&&v.z!==100)q.z=Math.round(v.z);if(/^#[0-9a-f]{6}$/i.test(v.c))q.c=v.c;if(v.h===1&&k!=='adm'&&k!=='fire')q.h=1;
+    if(Object.keys(q).length){r[k]=q;n++}});
+  return n?r:null;
+}
+function selOf(k,pre,post){return[k].concat(Object.keys(SAME).filter(function(a){return SAME[a]===k})).map(function(a){return pre+'[data-t="'+a+'"]'+(post||'')}).concat(k==='day'?[pre+'#count'+(post||'')]:[]).join(',')}
+function applyS(){
+  var css='',st=TXT.st||{};
+  Object.keys(st).forEach(function(k){var v=st[k];
+    if(v.z)css+=selOf(k,'')+'{zoom:'+v.z/100+'}';
+    if(v.c)css+=selOf(k,'')+'{color:'+v.c+'!important;-webkit-text-fill-color:'+v.c+'}';
+    if(v.h)css+=selOf(k,'body:not(.editing) ')+',body:not(.editing) :is(button,label):has(>[data-t="'+k+'"]){display:none!important}'+selOf(k,'.editing ')+'{opacity:.35;text-decoration:line-through}';
+  });
+  $('ost').textContent=css;
+}
+function cleanT(o){var r={};if(o&&typeof o==='object'){Object.keys(DEF).forEach(function(k){if(typeof o[k]!=='string')return;var v=o.v===2?o[k]:o[k].split('2027').join('{y}');if(v.trim()&&v!==DEF[k][1])r[k]=v.slice(0,1000)});var st=cleanS(o.st);if(st)r.st=st;if(/^(dec|20\d\d)$/.test(o.year))r.year=o.year;if(/^(check|off)$/.test(o.wall))r.wall=o.wall;if(/^[1-9]\d{0,5}$/.test(o.wgoal))r.wgoal=o.wgoal}return r}
 function applyT(split){
+  applyS();
   if(TG){$('h1').dataset.t='wH1';document.querySelector('.how').dataset.t='wHow'}
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.dataset.t)});
   Object.keys(KINDS).forEach(function(k){KINDS[k].n=T(k)});
@@ -1499,21 +1540,39 @@ function dirty(){var d=JSON.stringify(cleanT(TXT))!==JSON.stringify(saved);$('aS
 function refresh(){if(syncYear()&&TG){WALL=[];wOn=null;wallGet(true)}applyT(false);sizeName();$('guestT').textContent=(S.name||T('anon'))+T('guest');render();wallRender();mark()}
 function mark(){document.querySelectorAll('[data-t].on').forEach(function(e){e.classList.remove('on')});if(editing&&cur)document.querySelectorAll('[data-t="'+cur+'"]').forEach(function(e){e.classList.add('on')})}
 function setT(k,v){v=v.split(String(YEAR)).join('{y}');if(v.trim()&&v!==DEF[k][1])TXT[k]=v;else delete TXT[k];refresh();dirty()}
-function edMode(on){
-  if(on&&admOn&&editing===(ROLE==='super'))return;
+/* 1단계 관리자(살펴보기) → 최고관리자를 한 번 더 눌러야 2단계(모든 요소 고치기) */
+function edMode(on,ed){
+  ed=!!(on&&ed&&ROLE==='super');if(on&&admOn&&editing===ed)return;
   if(on&&YEAR!==SITE&&!guest)goYear(SITE);
-  admOn=on;editing=on&&ROLE==='super';$('aWho').textContent=editing?'최고관리자: 고칠 글을 눌러 주세요':'관리자';
-  $('aUp').hidden=editing;
-  $('bar').querySelectorAll('[data-super]').forEach(function(b){b.hidden=!editing});
-  document.body.classList.toggle('editing',editing);document.body.classList.remove('intro');$('bar').hidden=!on;$('sheet').hidden=true;cur=null;
+  admOn=on;editing=ed;$('aWho').textContent=ed?'최고관리자: 고칠 곳을 눌러 주세요':'관리자';
+  $('aUp').textContent=ed?'편집 마치기':'최고관리자';$('aUp').classList.toggle('main',on&&!ed);$('bar').lastElementChild.scrollLeft=0;
+  $('bar').querySelectorAll('[data-super]').forEach(function(b){b.hidden=!ed});
+  ['bInst','aWall','aPw'].forEach(function(i){$(i).hidden=ed||(i==='bInst'&&APP)});
+  document.body.classList.toggle('editing',ed);document.body.classList.remove('intro');$('bar').hidden=!on;$('sheet').hidden=true;cur=null;
   if(!on)TXT=Object.assign({},saved);refresh();dirty();
 }
-function openOne(k){cur=k;var s=$('sheet'),t=$('one');s.hidden=false;s.querySelector('label').textContent=DEF[k][0];t.value=T(k);mark();t.focus({preventScroll:true});t.select();
+function openOne(k){cur=k;var s=$('sheet'),t=$('one');s.hidden=false;s.querySelector('label').textContent=DEF[k][0];t.value=T(k);styNow();mark();t.focus({preventScroll:true});t.select();
   var e=document.querySelector('[data-t].on')||(k==='ph'?$('wish'):null);if(e&&!e.closest('.top')){var b=e.getBoundingClientRect(),lim=$('bar').getBoundingClientRect().top-24;if(b.bottom>lim)scrollBy({top:b.bottom-lim+20})}}
 $('oneX').onclick=function(){cur=null;$('sheet').hidden=true;mark()};
 $('one').oninput=function(){if(cur)setT(cur,this.value)};
+/* 고른 요소의 크기·색·숨기기 */
+var SW=['#fff3d6','#ffcf73','#ff9a4a','#ff5f86','#d3b5ff','#8ff0d8','#3b1408'];
+function styOf(){return(TXT.st||{})[sk(cur)]||{}}
+function styNow(){
+  var v=styOf(),has=!!(document.querySelector(selOf(sk(cur),'')));$('sty').hidden=!has;
+  $('zV').textContent=(v.z||100)+'%';$('zM').disabled=(v.z||100)<=50;$('zP').disabled=(v.z||100)>=200;
+  $('sw').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===v.c)});$('swc').value=v.c||'#fff3d6';
+  $('oHide').textContent=v.h?'다시 보이기':'숨기기';$('oHide').hidden=cur==='adm'||cur==='fire';
+}
+function setS(p){if(!cur)return;var st=Object.assign({},TXT.st),k=sk(cur);if(p)st[k]=Object.assign({},st[k],p);else delete st[k];st=cleanS(st);if(st)TXT.st=st;else delete TXT.st;refresh();dirty();styNow()}
+SW.forEach(function(c){var b=el('button');b.dataset.c=c;b.style.setProperty('--c',c);b.setAttribute('aria-label','색 '+c);b.onclick=function(){setS({c:styOf().c===c?'':c})};$('sw').append(b)});
+(function(){var i=el('input');i.type='color';i.id='swc';i.setAttribute('aria-label','다른 색 고르기');i.oninput=function(){setS({c:i.value})};$('sw').append(i)})();
+$('zM').onclick=function(){setS({z:Math.max(50,(styOf().z||100)-10)})};
+$('zP').onclick=function(){setS({z:Math.min(200,(styOf().z||100)+10)})};
+$('oHide').onclick=function(){setS({h:styOf().h?0:1})};
+$('oReset').onclick=function(){if(!cur)return;delete TXT[cur];setS(null);$('one').value=T(cur)};
 document.addEventListener('click',function(e){
-  if(!editing)return;if(e.target.closest('.bar,dialog,#bAdm'))return;
+  if(!editing)return;if(e.target.closest('.bar,dialog,.toast'))return;
   if(e.target.closest('.wx,.del,.xx,.chk,.years,.add,.tt,.txt,#bEd,.when,.cheer'))return;
   var sw=e.target.closest('#seg button,.filter button');if(sw&&sw.getAttribute('aria-pressed')!=='true')return;
   var t=e.target.closest('[data-t]'),k=t&&t.dataset.t;
@@ -1525,9 +1584,13 @@ $('wish').addEventListener('focus',function(){if(editing)openOne(TG?'wPh':'ph')}
 $('wn').addEventListener('focus',function(){if(editing)openOne('wName')});
 $('name').addEventListener('focus',function(){if(editing)openOne('namePh')});
 /* 역할은 서버가 알려 준다. 서버가 옛 상태면 예전처럼 한 단계로 쓴다 */
-function enter(){return rpc('role',{p_token:tok}).then(function(r){if(!r)throw Error('unauthorized');ROLE=r},function(e){if(e.nofn)ROLE='super';else throw e}).then(function(){edMode(true)})}
-$('aUp').onclick=function(){ask4()};
-function ask4(){$('dLogin').showModal();$('pw').focus()}
+function enter(ed){return rpc('role',{p_token:tok}).then(function(r){if(!r)throw Error('unauthorized');ROLE=r},function(e){if(e.nofn)ROLE='super';else throw e}).then(function(){if(ed&&ROLE!=='super')throw Error('need_super');edMode(true,ed)})}
+var UP=false;
+$('aUp').onclick=function(){
+  if(editing){if(dirty())toast('먼저 저장하거나 되돌려 주세요');else edMode(true,false);return}
+  if(ROLE==='super'&&tok)enter(true).catch(function(){ask4(true)});else ask4(true);
+};
+function ask4(up){UP=!!up;$('lT').textContent=up?'최고관리자':'관리자 로그인';$('lP').textContent=up?'최고관리자 비밀번호를 적으면 화면의 모든 요소를 고칠 수 있어요.':'';$('lP').hidden=!up;$('fLogin').querySelector('.err').textContent='';$('pw').value='';$('dLogin').showModal();$('pw').focus()}
 $('bAdm').onclick=function(){if(admOn)return;if(tok)enter().catch(function(){setTok('');ask4()});else ask4()};
 document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
 function busy(f,on){f.querySelector('.main').disabled=on}
@@ -1536,7 +1599,7 @@ $('fLogin').onsubmit=function(e){
   e.preventDefault();var f=this,er=f.querySelector('.err'),v=$('pw').value;er.textContent='';if(!v){er.textContent='비밀번호를 적어 주세요.';return}
   busy(f,true);rpc('login',{p_pw:v}).then(function(r){
     if(r==='locked')er.textContent=LOCK;else if(!r)er.textContent='비밀번호가 맞지 않아요.';
-    else{setTok(r);$('pw').value='';return enter().then(function(){$('dLogin').close()})}
+    else{setTok(r);$('pw').value='';return enter(UP).then(function(){$('dLogin').close()},function(x){if(x.message!=='need_super')throw x;er.textContent='최고관리자 비밀번호가 아니에요.'})}
   },function(){er.textContent=NET}).then(function(){busy(f,false)});
 };
 $('aPw').onclick=function(){$('dPw').showModal()};
@@ -1571,7 +1634,7 @@ $('aAll').onclick=function(){
 $('aSave').onclick=function(){
   var d=cleanT(TXT),b=$('aSave');b.disabled=true;b.textContent='저장하는 중';
   rpc('save',{p_token:tok,p_data:Object.assign({v:2},d)}).then(function(){saved=d;try{localStorage.setItem(TKEY,JSON.stringify(Object.assign({v:2},d)))}catch(e){}toast('저장했어요. 모두에게 새 글이 보여요')},
-    function(x){if(/unauthorized/.test(x.message)){toast('로그인이 끝났어요. 다시 로그인한 뒤 저장해 주세요');$('dLogin').showModal()}else toast(/super_required/.test(x.message)?'최고관리자만 저장할 수 있어요':NET)}).then(function(){b.textContent='저장';dirty()});
+    function(x){if(/unauthorized/.test(x.message)){toast('로그인이 끝났어요. 다시 로그인한 뒤 저장해 주세요');ask4(true)}else toast(/super_required/.test(x.message)?'최고관리자만 저장할 수 있어요':NET)}).then(function(){b.textContent='저장';dirty()});
 };
 $('aOut').onclick=function(){if(tok)rpc('logout',{p_token:tok}).catch(function(){});setTok('');edMode(false)};
 /* ── 함께 보는 버전: 모두의 소원이 한 하늘에 뜬다 ── */
@@ -1615,7 +1678,7 @@ function wallCard(x){
     rpc('wall_cheer',{p_id:x.id}).then(function(c){if(c>x.c){x.c=c;b.querySelector('.cn').textContent=c}}).catch(function(){toast(NET)});
   };
   f.append(who,b);a.append(el('p','wt',x.t),f);
-  if(admOn){
+  if(editing){
     var xb=el('button','wx');xb.innerHTML=XSVG.replace('<svg ','<svg width="18" height="18" ');xb.setAttribute('aria-label',x.t+' 지우기');a.classList.add('hasx');
     xb.onclick=function(){
       xb.disabled=true;
@@ -1681,7 +1744,7 @@ $('sBox').oninput=function(){
   var v=document.querySelector('input[name=wm]:checked').value,n=Math.round(+$('wG').value);if(v==='open')delete TXT.wall;else TXT.wall=v;
   if(n>=1&&n<=100000&&n!==100)TXT.wgoal=String(n);else delete TXT.wgoal;wNum();dirty();
 };
-$('aGo').textContent=TG?'나만의 버전 열기':'함께 보는 버전 열기';$('aGo').onclick=function(){if(editing&&dirty()){toast('먼저 저장하거나 되돌려 주세요');return}try{sessionStorage.setItem('b27go','1')}catch(e){}location.href=TG?'/':'/together'};
+$('aGo').textContent=TG?'나만의 버전 열기':'함께 보는 버전 열기';$('aGo').onclick=function(){if(editing&&dirty()){toast('먼저 저장하거나 되돌려 주세요');return}try{sessionStorage.setItem('b27go',editing?'2':'1')}catch(e){}location.href=TG?'/':'/together'};
 
 
 function loadT(){
@@ -1738,7 +1801,7 @@ var rz,lw=0,lh2=0;new ResizeObserver(function(){
 addEventListener('resize',fxSize);fxSize();
 resize();bench();resize();boot();wake();loadT();if(TG)wallStart();
 /* 다른 버전으로 넘어와도 관리자 상태를 이어 간다 */
-try{if(tok&&sessionStorage.getItem('b27go'))enter().catch(function(){});sessionStorage.removeItem('b27go')}catch(e){}
+try{var go0=sessionStorage.getItem('b27go');if(tok&&go0)enter(go0==='2').catch(function(){});sessionStorage.removeItem('b27go')}catch(e){}
 document.fonts.load('800 100px '+FONT,'0123456789').then(function(){resize();sizeName();wake()}).catch(function(){});
 document.fonts.ready.then(sizeName);
 if(g2)opening(fT()+1.3);else show(10,330,1200);hush=performance.now()+4600;
