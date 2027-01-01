@@ -777,6 +777,8 @@ V2=gl?null:cv.getContext('2d');
 /* ── 불꽃: 움직임을 전부 그래픽 칩에서 계산해 느린 컴퓨터에서도 끊기지 않는다 ── */
 var g2=null,FU=[],FN=12000,FD=null,FB=null,fAt=0,fFull=false,fLo=1e9,fHi=0,fEnd=0,dens=1,T0=performance.now();
 try{g2=still?null:tr.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){}
+/* 약한 기기에서는 한 번에 그리는 불씨 수를 줄인다 */
+function fMax(){return dens<1?6000:FN}
 function fT(){return(performance.now()-T0)/1000}
 var FV=`#version 300 es
 precision highp float;
@@ -831,7 +833,7 @@ function P(t,x,y,vx,vy,life,c,o){
   o=o||{};var i=fAt*20,a=rgb(c),b=rgb(o.c2||c);
   FD[i]=x;FD[i+1]=y;FD[i+2]=vx;FD[i+3]=vy;FD[i+4]=t;FD[i+5]=life;FD[i+6]=o.k||2.2;FD[i+7]=o.g==null?50:o.g;
   FD[i+8]=a[0];FD[i+9]=a[1];FD[i+10]=a[2];FD[i+11]=o.s||2.2;FD[i+12]=b[0];FD[i+13]=b[1];FD[i+14]=b[2];FD[i+15]=o.tr||0;FD[i+16]=o.kd||0;FD[i+17]=Math.random();
-  if(fAt<fLo)fLo=fAt;if(fAt+1>fHi)fHi=fAt+1;if(t+life>fEnd)fEnd=t+life;if(++fAt>=FN){fAt=0;fFull=true}
+  if(fAt<fLo)fLo=fAt;if(fAt+1>fHi)fHi=fAt+1;if(t+life>fEnd)fEnd=t+life;if(++fAt>=fMax()){fAt=0;fFull=true}
 }
 function at(x,y,vx,vy,k,g,a){var d=(1-Math.exp(-k*a))/k;return[x+vx*d,y+vy*d+g*(a-d)/k]}
 function rnd(a,b){return a+Math.random()*(b-a)}
@@ -839,7 +841,7 @@ function fwRender(){
   if(g2.isContextLost())return;
   var t=fT(),n;if(t>fEnd){if(fAt||fFull){fAt=0;fFull=false;fLo=1e9;fHi=0;g2.clear(g2.COLOR_BUFFER_BIT)}return}
   if(fHi>fLo){g2.bindBuffer(g2.ARRAY_BUFFER,FB);g2.bufferSubData(g2.ARRAY_BUFFER,fLo*80,FD,fLo*20,(fHi-fLo)*20);fLo=1e9;fHi=0}
-  n=fFull?FN:fAt;g2.viewport(0,0,tr.width,tr.height);g2.clear(g2.COLOR_BUFFER_BIT);
+  n=fFull?fMax():fAt;g2.viewport(0,0,tr.width,tr.height);g2.clear(g2.COLOR_BUFFER_BIT);
   g2.uniform2f(FU.R,W,H);g2.uniform1f(FU.T,t);g2.uniform1f(FU.hy,hy);g2.uniform1f(FU.dpr,fs);
   for(var m=0;m<2;m++){
     g2.uniform1f(FU.mir,m);
@@ -1051,7 +1053,7 @@ function writeSky(text,k,quick){
   x.font='600 '+f+'px '+FONT;x.textAlign='center';x.fillStyle='#fff';L.forEach(function(l,i){x.fillText(l,wd/2,f+i*lh)});
   var d=x.getImageData(0,0,c.width,c.height).data,pts=[],st=1;
   for(var y=0;y<c.height;y+=st)for(var i=0;i<c.width;i+=st)if(d[(y*c.width+i)*4+3]>150)pts.push([i/sc,y/sc]);
-  var max=quick?(W<720?1400:2000):(W<720?1700:2600);for(i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=pts[i];pts[i]=pts[j];pts[j]=z}pts.length=Math.min(pts.length,max);
+  var max=quick?(dens<1?1300:W<720?1400:2000):(W<720?1700:2600);for(i=pts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),z=pts[i];pts[i]=pts[j];pts[j]=z}pts.length=Math.min(pts.length,max);
   var X=W/2,Y=76+room/2,ox=X-wd/2,oy=Y-ht/2,col=HOT[k];
   hush=performance.now()+(quick?3900:6400);
   if(g2){
