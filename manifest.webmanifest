@@ -1,0 +1,11 @@
+{
+  "id": "/", "name": "2027 버킷리스트", "short_name": "버킷리스트", "lang": "ko",
+  "description": "새해 소원을 적으면 불꽃이 터지고, 이룰 때마다 해가 떠올라요.",
+  "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#16031a", "theme_color": "#16031a",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

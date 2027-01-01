@@ -14,6 +14,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" id="mf" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="버킷리스트">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238c0b2e'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23ffc65c'/%3E%3Cpath d='M0 21h32v4a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%23240417'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hahmlet@6.0.1/index.css">
@@ -70,6 +76,7 @@ h1,h2,p{margin:0}
 .kinds label:hover span{color:var(--dawn)}
 .kinds input:checked+span{background:rgba(255,233,207,.16);color:#fff}
 .kinds input:focus-visible+span{outline:3px solid var(--gold)}
+.two{display:flex;justify-content:center;gap:0 28px;flex-wrap:wrap}
 .ico{width:26px;height:26px;flex:none;overflow:visible}
 .ico g{transform-origin:0 0}
 .kinds label:hover .ico g,.kinds input:checked+span .ico g,li:hover .kind .ico g{animation:bloom .7s cubic-bezier(.2,1.4,.4,1)}
@@ -144,6 +151,8 @@ dialog[open]{animation:card .7s cubic-bezier(.16,1,.3,1)}
 dialog[open]::backdrop{animation:fade .4s}
 @keyframes card{from{opacity:0;transform:perspective(900px) translateY(80px) rotateX(-28deg) scale(.9)}}
 .ad{text-align:left;width:min(560px,calc(100vw - 32px));max-width:none}
+.ihead{display:flex;align-items:center;gap:16px}.ihead img{height:76px;margin:0;border-radius:18px}
+.ad ol{margin:16px 0 4px;padding-left:1.4em;font-size:18px}.ad li{display:list-item;overflow:visible;padding:5px 0}.ad li::before,.ad li::after{content:none}
 .ad h2{font:750 26px/1.3 var(--display)}
 .ad label{display:block;font-weight:700;font-size:15px;margin-top:14px}
 .ad input,.ad textarea,.sheet textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border:2px solid #c9a5a5;border-radius:4px;background:#fffaf2;color:#3a0820;font:500 17px/1.5 var(--body);resize:vertical}
@@ -155,8 +164,10 @@ dialog[open]::backdrop{animation:fade .4s}
 .bar .main{background:var(--lacquer);color:#fff;border-radius:4px;padding:0 20px}
 .bar .main:disabled{opacity:.45;cursor:default}
 .sheet{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid #d9bcae}
+.sheet .line{justify-content:space-between}.editing .toast{z-index:40;bottom:230px}
 .sheet label{font-weight:700;font-size:15px}
-.editing [data-t]{outline:2px dashed rgba(255,198,92,.75);outline-offset:3px;cursor:pointer}
+.editing [data-t],.editing .count,.editing .field input,.editing .name{outline:2px dashed rgba(255,198,92,.75);outline-offset:3px;cursor:pointer}
+.editing .count,.editing .kinds label{cursor:pointer}
 .editing [data-t].on{outline:3px solid #8ff0d8}
 .editing .list{padding-bottom:300px}
 dialog img{display:block;height:min(62dvh,620px);max-width:100%;object-fit:contain;margin:0 auto;border-radius:4px}
@@ -199,8 +210,8 @@ dialog p{margin-top:12px;font-size:15px}
 <body>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#hero" aria-label="2027 버킷리스트 맨 위로"><canvas id="logo"></canvas></a>
-  <div class="count" id="count" role="timer"></div>
-  <div class="acts"><button id="bImg"><span class="wide" data-t="bImg"></span><span class="slim">이미지</span></button><button id="bLink"><span class="wide" data-t="bLink"></span><span class="slim">링크</span></button><button id="bAdm" hidden>관리자</button></div>
+  <div class="count" id="count" data-c="1"></div>
+  <div class="acts"><button id="bImg"><span class="wide" data-t="bImg"></span><span class="slim" data-t="bImgS"></span></button><button id="bLink"><span class="wide" data-t="bLink"></span><span class="slim" data-t="bLinkS"></span></button><button id="bAdm" hidden>관리자</button></div>
 </div></header>
 
 <main>
@@ -215,7 +226,7 @@ dialog p{margin-top:12px;font-size:15px}
       <button class="fire" id="fire"><span data-t="fire"></span></button>
     </div>
     <fieldset class="kinds" id="kinds"><legend class="sr">분야</legend></fieldset>
-    <button type="button" class="idea" id="idea" data-t="idea"></button>
+    <div class="two"><button type="button" class="idea" id="idea" data-t="idea"></button><button type="button" class="idea" id="bInst" data-t="inst"></button></div>
   </form>
   <div class="guest wrap" id="guest" hidden><p id="guestT"></p><button id="mine" data-t="mine"></button></div>
 </section>
@@ -233,7 +244,8 @@ dialog p{margin-top:12px;font-size:15px}
 </main>
 
 <dialog id="dlg" aria-label="버킷리스트 이미지"><img id="pImg" alt="내 2027 버킷리스트 이미지"><p data-t="tip"></p>
-  <div class="dlg"><button class="sub" id="dClose">닫기</button><a class="main" id="dSave" download="2027-bucketlist.png">저장하기</a></div></dialog>
+  <div class="dlg"><button class="sub" id="dClose" data-t="dClose"></button><a class="main" id="dSave" download="2027-bucketlist.png" data-t="dSave"></a></div></dialog>
+<dialog class="ad" id="dInst" aria-labelledby="iT"><div class="ihead"><img src="/icon-192.png" width="76" height="76" alt=""><h2 id="iT">바탕화면에 추가</h2></div><ol id="iS"></ol><div class="dlg"><button class="sub" data-x>닫기</button><button class="main" id="iGo" hidden></button></div></dialog>
 <dialog class="ad" id="dLogin" aria-labelledby="lT"><form id="fLogin"><h2 id="lT">관리자 로그인</h2>
   <input class="sr" tabindex="-1" aria-hidden="true" autocomplete="username" value="admin" readonly>
   <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" maxlength="72"><p class="err" role="alert"></p>
@@ -243,7 +255,7 @@ dialog p{margin-top:12px;font-size:15px}
   <label for="pw2">새 비밀번호 (8자 이상)</label><input id="pw2" type="password" autocomplete="new-password" maxlength="72"><p class="err" role="alert"></p>
   <div class="dlg"><button type="button" class="sub" data-x>닫기</button><button class="main">변경하기</button></div></form></dialog>
 <dialog class="ad" id="dAll" aria-labelledby="aT"><h2 id="aT">전체 글</h2><div id="allBox"></div><div class="dlg"><button class="main" data-x>다 고쳤어요</button></div></dialog>
-<div class="bar" id="bar" hidden><div class="sheet" id="sheet" hidden><label for="one"></label><textarea id="one" rows="2" maxlength="300"></textarea></div>
+<div class="bar" id="bar" hidden><div class="sheet" id="sheet" hidden><div class="line"><label for="one"></label><button id="oneX">확인</button></div><textarea id="one" rows="2" maxlength="300"></textarea></div>
   <div class="line"><b>고칠 글을 눌러 주세요</b><button id="aAll">전체 글</button><button id="aPw">비밀번호<span class="wide"> 변경</span></button><button id="aOut">나가기</button><button class="main" id="aSave" disabled>저장</button></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"><span></span><button hidden>되돌리기</button></div>
@@ -290,6 +302,11 @@ var DEF={
  foot:['맨 아래 안내','소원은 이 기기의 브라우저에만 저장돼요. 다른 기기에서 보려면 링크를 복사해 두세요.'],
  guest:['공유받은 화면 제목 (이름 뒤)','의 버킷리스트'],mine:['공유받은 화면 버튼','나도 적어 보기'],tip:['이미지 창 안내','사진을 길게 눌러 저장할 수도 있어요'],
  ok:['알림: 이뤘을 때','이뤘어요! 해가 조금 더 떠올랐어요'],all:['알림: 모두 이뤘을 때','모두 이뤘어요! 2027이 완성됐어요'],
+ title:['브라우저 탭 제목','2027 버킷리스트'],bImgS:['이미지 버튼 (휴대폰)','이미지'],bLinkS:['링크 버튼 (휴대폰)','링크'],inst:['아이콘 추가 버튼','바탕화면에 추가'],
+ day:['맨 위 날짜 ({n}은 숫자)','2027년 {n}일째'],dayS:['맨 위 날짜 (휴대폰)','{n}일째'],
+ namePh:['이름 칸 안내','이름'],t1:['개수 앞','쏘아 올린 소원'],t2:['개수 사이','개, 이룬 소원'],t3:['개수 끝','개'],allF:['전체 보기','전체'],any:['달을 안 정했을 때','언제든'],mon:['달 뒤에 붙는 글','월'],
+ anon:['이름 없이 공유했을 때','친구'],poster:['이름 없는 이미지 제목','2027 버킷리스트'],more:['이미지에 다 못 넣었을 때 ({n}은 숫자)','그리고 {n}개 더'],dClose:['이미지 창 닫기','닫기'],dSave:['이미지 창 저장','저장하기'],
+ mNeed:['알림: 빈칸으로 눌렀을 때','하고 싶은 일을 먼저 적어 주세요'],mNone:['알림: 소원이 없을 때','소원을 하나 이상 적어 주세요'],mCopy:['알림: 링크를 복사했을 때','링크를 복사했어요'],mDel:['알림: 지웠을 때','소원을 지웠어요'],undo:['되돌리기 버튼','되돌리기'],
  i_trip:['추천 소원: 분야 1 (한 줄에 하나)','혼자 기차 타고 바다 보러 가기\n가 본 적 없는 도시에서 일주일 살기\n한라산 정상에서 컵라면 먹기\n별이 쏟아지는 곳에서 캠핑하기'],
  i_body:['추천 소원: 분야 2','10km 마라톤 완주하기\n한 달 동안 매일 만 보 걷기\n물속에서 숨 쉬듯 수영 배우기\n밤 12시 전에 잠들기'],
  i_learn:['추천 소원: 분야 3','한 달에 책 두 권 읽기\n좋아하는 노래 한 곡 연주하기\n외국어로 여행지에서 주문하기\n사진 제대로 배워 보기'],
@@ -303,7 +320,7 @@ function cleanT(o){var r={};if(o&&typeof o==='object')Object.keys(DEF).forEach(f
 function applyT(split){
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T(e.dataset.t)});
   Object.keys(KINDS).forEach(function(k){KINDS[k].n=T(k)});
-  $('wish').placeholder=T('ph');
+  $('wish').placeholder=T('ph');$('name').placeholder=T('namePh');document.title=T('title');$('toast').querySelector('button').textContent=T('undo');if(typeof tick==='function')tick();
   if(split&&!still){var h=$('h1'),t=T('h1');h.textContent='';h.setAttribute('aria-label',t);
     Array.from(t).forEach(function(c,i){var s=document.createElement('i');s.textContent=c;s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');h.append(s)})}
   else $('h1').removeAttribute('aria-label');
@@ -348,7 +365,7 @@ function boot(){
   $('foot').hidden=guest;
   $('name').readOnly=guest;
   $('bLink').hidden=guest;
-  $('guestT').textContent=(S.name||'친구')+T('guest');
+  $('guestT').textContent=(S.name||T('anon'))+T('guest');
   $('name').value=S.name; sizeName(); render();
 }
 
@@ -701,19 +718,20 @@ function flyText(w,v){
 
 /* ── 목록 ── */
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tx1(k){var e=el('span','',T(k));e.dataset.t=k;return e}
 function rate(){return S.items.length?S.items.filter(function(x){return x.d}).length/S.items.length:0}
 function render(){
   var n=S.items.length,dn=S.items.filter(function(x){return x.d}).length;
   goal=rate();if(still){prog=goal;if(D)paint()}else wake();
   var ta=$('tally');ta.textContent='';
-  if(n){ta.append('쏘아 올린 소원 ',el('b','',n),'개, 이룬 소원 ',el('b','',dn),'개')}
+  if(n){ta.append(tx1('t1'),' ',el('b','',n),tx1('t2'),' ',el('b','',dn),tx1('t3'))}
   $('empty').hidden=n>0;$('ul').hidden=!n;
   if(guest)$('first').hidden=true;else $('first').hidden=false;
   var fl=$('filter');fl.textContent='';
   var used=Object.keys(KINDS).filter(function(k){return S.items.some(function(x){return x.k===k})});
   if(filter!=='all'&&used.indexOf(filter)<0)filter='all';
   if(used.length>1)['all'].concat(used).forEach(function(k){
-    var c=k==='all'?n:S.items.filter(function(x){return x.k===k}).length,b=el('button','',(k==='all'?'전체':KINDS[k].n)+' '+c);
+    var c=k==='all'?n:S.items.filter(function(x){return x.k===k}).length,b=el('button');b.append(tx1(k==='all'?'allF':k),' '+c);
     b.setAttribute('aria-pressed',filter===k);b.onclick=function(){flip(function(){filter=k;render()})};fl.append(b);
   });
   var ul=$('ul');ul.textContent='';
@@ -743,19 +761,19 @@ function row(x){
   c.disabled=guest;c.onclick=function(){toggle(x,li,c)};
   var t=el(guest?'div':'button','txt',x.t);
   if(!guest){t.title='눌러서 고치기';t.onclick=function(){edit(x,t)}}
-  var k=el('span','kind');k.append(icon(x.k),KINDS[x.k].n);
+  var k=el('span','kind');k.append(icon(x.k),tx1(x.k));
   li.append(c,t,k);
-  if(guest)li.append(el('span','kind',x.m?x.m+'월':''));
+  if(guest)li.append(el('span','kind',x.m?x.m+T('mon'):''));
   else{
     var s=el('select','when');s.setAttribute('aria-label','언제쯤 할까요');
-    s.append(new Option('언제든',0));for(var i=1;i<=12;i++)s.append(new Option(i+'월',i));
+    s.append(new Option(T('any'),0));for(var i=1;i<=12;i++)s.append(new Option(i+T('mon'),i));
     s.value=x.m;s.onchange=function(){x.m=+s.value;save()};
     var d=el('button','del');d.setAttribute('aria-label',x.t+' 지우기');
     d.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>';
     d.onclick=function(){
       var i=S.items.indexOf(x);if(i<0)return;var q=d.getBoundingClientRect();S.items.splice(i,1);save();puff(q.left+22,q.top+22,KINDS[x.k].c,16);
       var end=function(){flip(render)};if(still)end();else li.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateX(90px)',filter:'blur(8px)'}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=end;
-      toast('소원을 지웠어요',function(){S.items.splice(i,0,x);save();flip(render)})};
+      toast(T('mDel'),function(){S.items.splice(i,0,x);save();flip(render)})};
     li.append(s,d);
   }
   li.onpointermove=function(e){li.style.setProperty('--x',(e.clientX-li.getBoundingClientRect().left)+'px')};
@@ -797,7 +815,7 @@ $('wish').addEventListener('pointerdown',function(){clearInterval(ty)});
 function pick(k){document.querySelector('input[name=k][value='+k+']').checked=true}
 $('form').onsubmit=function(e){
   e.preventDefault();if(editing)return;clearInterval(ty);var w=$('wish'),v=w.value.trim();
-  if(!v){w.focus();toast('하고 싶은 일을 먼저 적어 주세요');return}
+  if(!v){w.focus();toast(T('mNeed'));return}
   if(S.items.length>=200){toast('소원은 200개까지 적을 수 있어요');return}
   var k=document.querySelector('input[name=k]:checked').value,x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:v,k:k,m:0,d:false};
   x.pos=spot(x.id);x.born=still?0:performance.now()+5200;flyText(w,v);S.items.push(x);save();w.value='';render();
@@ -810,17 +828,17 @@ var last=-1;$('idea').onclick=function(){
 };
 $('first').onclick=function(){scrollTo({top:0});$('wish').focus({preventScroll:true})};
 $('mine').onclick=function(){history.pushState(null,'',location.pathname);boot();scrollTo({top:0});$('wish').focus({preventScroll:true})};
-function sizeName(){var c=bx;c.font='750 100px '+FONT;$('name').style.width=Math.max(1.9,c.measureText($('name').value||'이름').width/100*1.02+.15)+'em'}
+function sizeName(){var c=bx;c.font='750 100px '+FONT;$('name').style.width=Math.max(1.9,c.measureText($('name').value||T('namePh')).width/100*1.02+.15)+'em'}
 $('name').oninput=function(){S.name=this.value.trim();sizeName();save()};
 $('name').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)this.blur()};
 
 /* ── 링크와 이미지 ── */
 $('bLink').onclick=function(){
-  if(!S.items.length){toast('소원을 하나 이상 적어 주세요');return}
+  if(!S.items.length){toast(T('mNone'));return}
   var u=location.origin+location.pathname+'#s='+encode();
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){
     var a=el('textarea');a.value=u;document.body.append(a);a.select();var ok=document.execCommand('copy');a.remove();if(!ok)throw 0;
-  }).then(function(){toast('링크를 복사했어요')},function(){toast('링크를 복사하지 못했어요. 다른 브라우저에서 열어 주세요.')});
+  }).then(function(){toast(T('mCopy'))},function(){toast('링크를 복사하지 못했어요. 다른 브라우저에서 열어 주세요.')});
 };
 function wrapText(c,t,w){
   var out=[],cur='';
@@ -837,7 +855,7 @@ function poster(){
   var hz=610,d=digits(x,880,300),p=rate(),F=document.createElement('canvas'),f=F.getContext('2d');F.width=w;F.height=hz;f.globalCompositeOperation='lighter';
   [['trip',170,190,120],['people',880,170,125],['me',520,150,110],['body',330,90,70],['learn',715,85,60]].forEach(function(b){burst(f,b[0],b[1],b[2],b[3],.42,KINDS[b[0]].c,1)});
   if(!still2(x,w,h,hz,d,p,F)){scene(x,w,h,hz,d,p);x.globalCompositeOperation='lighter';x.drawImage(F,0,0);x.globalCompositeOperation='source-over'}
-  x.textAlign='center';x.fillStyle='#ffe9cf';x.font='750 66px '+FONT;x.fillText((S.name?S.name+T('guest'):'2027 버킷리스트'),w/2,800);
+  x.textAlign='center';x.fillStyle='#ffe9cf';x.font='750 66px '+FONT;x.fillText((S.name?S.name+T('guest'):T('poster')),w/2,800);
   x.textAlign='left';
   var top=890,bot=1800,fs=52,rows,n,used,lh;
   /* 글씨를 줄여 가며 맞추고, 그래도 넘치면 나머지는 개수로 */
@@ -858,13 +876,13 @@ function poster(){
     x.fillStyle=KINDS[i.k].c;SHAPES[i.k].forEach(function(q){x.fillRect(950+q[0]*fs*.42-1.5,cyy+q[1]*fs*.42-1.5,3,3)});
     y+=hh;
   }
-  if(n<rows.length){x.fillStyle='#ffc65c';x.fillText('그리고 '+(rows.length-n)+'개 더',185,y+fs)}
+  if(n<rows.length){x.fillStyle='#ffc65c';x.fillText(T('more').replace('{n}',rows.length-n),185,y+fs)}
   return c;
 }
 var pUrl;
 $('bImg').onclick=function(){
-  if(!S.items.length){toast('소원을 하나 이상 적어 주세요');return}
-  var all=S.name+T('guest')+'버킷리스트 그리고 개 더 0123456789'+S.items.map(function(i){return i.t}).join('');
+  if(!S.items.length){toast(T('mNone'));return}
+  var all=S.name+T('guest')+T('poster')+T('more')+'0123456789'+S.items.map(function(i){return i.t}).join('');
   Promise.all([600,750,800].map(function(q){return document.fonts.load(q+' 40px '+FONT,all)})).catch(function(){}).then(function(){
     poster().toBlob(function(b){
       if(!b){toast('이미지를 만들지 못했어요. 다시 눌러 주세요.');return}
@@ -889,7 +907,7 @@ function tick(){
     var s=Math.ceil(l/1000),p=function(n){return String(n).padStart(2,'0')},d=Math.floor(s/86400);
     c.textContent=(innerWidth>720?'새해까지 ':'')+(d?d+'일 ':'')+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+(innerWidth>720?'':' 전');
   }else{
-    var n=Math.floor(-l/864e5)+1;c.textContent=n<=365?(innerWidth>720?'2027년 ':'')+n+'일째':'2027년';
+    var n=Math.floor(-l/864e5)+1;c.textContent=n<=365?T(innerWidth>720?'day':'dayS').replace('{n}',n):'2027년';
     if(was){was=false;toast('새해 복 많이 받으세요!');show(30,220)}
   }
 }
@@ -905,7 +923,7 @@ function rpc(fn,a){
     if(!r.ok){var e=new Error(j&&j.message||'http '+r.status);if(/unauthorized/.test(e.message))setTok('');throw e}return j})});
 }
 function dirty(){var d=JSON.stringify(cleanT(TXT))!==JSON.stringify(saved);$('aSave').disabled=!d;$('aOut').textContent=d?'되돌리고 나가기':'나가기';return d}
-function refresh(){applyT(false);$('guestT').textContent=(S.name||'친구')+T('guest');render();mark()}
+function refresh(){applyT(false);sizeName();$('guestT').textContent=(S.name||T('anon'))+T('guest');render();mark()}
 function mark(){document.querySelectorAll('[data-t].on').forEach(function(e){e.classList.remove('on')});if(editing&&cur)document.querySelectorAll('[data-t="'+cur+'"]').forEach(function(e){e.classList.add('on')})}
 function setT(k,v){if(v.trim()&&v!==DEF[k][1])TXT[k]=v;else delete TXT[k];refresh();dirty()}
 function edMode(on){
@@ -913,14 +931,20 @@ function edMode(on){
   editing=on;document.body.classList.toggle('editing',on);document.body.classList.remove('intro');$('bar').hidden=!on;$('sheet').hidden=true;cur=null;
   if(!on)TXT=Object.assign({},saved);refresh();dirty();
 }
-function openOne(k){cur=k;var s=$('sheet'),t=$('one');s.hidden=false;s.querySelector('label').textContent=DEF[k][0];t.value=T(k);mark();t.focus();t.select()}
+function openOne(k){cur=k;var s=$('sheet'),t=$('one');s.hidden=false;s.querySelector('label').textContent=DEF[k][0];t.value=T(k);mark();t.focus({preventScroll:true});t.select();
+  var e=document.querySelector('[data-t].on')||(k==='ph'?$('wish'):null);if(e&&!e.closest('.top')){var b=e.getBoundingClientRect(),lim=$('bar').getBoundingClientRect().top-24;if(b.bottom>lim)scrollBy({top:b.bottom-lim+20})}}
+$('oneX').onclick=function(){cur=null;$('sheet').hidden=true;mark()};
 $('one').oninput=function(){if(cur)setT(cur,this.value)};
 document.addEventListener('click',function(e){
-  if(!editing)return;var t=e.target.closest('[data-t]');
-  if(!t){var b=e.target.closest('#form button,#form label,#bImg,#bLink,#first,#mine');if(!b)return;t=b.querySelector('[data-t]');if(!t)return}
-  e.preventDefault();e.stopPropagation();openOne(t.dataset.t);
+  if(!editing)return;if(e.target.closest('.bar,dialog,#bAdm'))return;
+  var t=e.target.closest('[data-t]'),k=t&&t.dataset.t;
+  if(e.target.closest('#count'))k=innerWidth>720?'day':'dayS';
+  if(e.target.closest('.when'))k='any';
+  if(!k){var b=e.target.closest('button,label');if(!b)return;t=Array.from(b.querySelectorAll('[data-t]')).filter(function(x){return x.offsetParent})[0];k=t&&t.dataset.t}
+  e.preventDefault();e.stopPropagation();if(k)openOne(k);
 },true);
 $('wish').addEventListener('focus',function(){if(editing)openOne('ph')});
+$('name').addEventListener('focus',function(){if(editing)openOne('namePh')});
 $('bAdm').onclick=function(){if(editing)return;if(tok)edMode(true);else{$('dLogin').showModal();$('pw').focus()}};
 document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
 function busy(f,on){f.querySelector('.main').disabled=on}
@@ -957,6 +981,35 @@ function loadT(){
     $('bAdm').hidden=false;var n=cleanT(d);try{localStorage.setItem(TKEY,JSON.stringify(n))}catch(e){}
     if(JSON.stringify(n)!==JSON.stringify(saved)&&!editing){saved=n;TXT=Object.assign({},n);refresh()}
   }).catch(function(){});
+}
+
+/* ── 바탕화면 아이콘 ── */
+var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),KAKAO=/KAKAOTALK/i.test(UA),INAPP=KAKAO||/Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(UA),ask=null;
+var APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+$('bInst').hidden=APP;
+/* 아이폰 아이콘은 저장 공간이 따로라서, 적어 둔 소원을 주소에 담아 처음 한 번 옮긴다 */
+if(IOS)$('mf').remove();
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e});
+addEventListener('appinstalled',function(){ask=null;$('bInst').hidden=true;toast('바탕화면에 추가했어요')});
+$('bInst').onclick=function(){
+  if(ask){var a=ask;ask=null;a.prompt();return}
+  var L,go=$('iGo');go.hidden=true;
+  if(INAPP){
+    L=['지금은 다른 앱 안에서 열려 있어요.',(IOS?'Safari':'Chrome')+'에서 이 사이트를 열어 주세요.','열린 화면에서 바탕화면에 추가를 다시 눌러 주세요.'];
+    if(KAKAO||AND){go.hidden=false;go.textContent='브라우저로 열기';go.onclick=function(){var u=location.origin+'/';
+      location.href=KAKAO?'kakaotalk://web/openExternal?url='+encodeURIComponent(u):'intent://'+location.host+'/#Intent;scheme=https;package=com.android.chrome;end'}}
+  }else if(IOS){
+    if(S.items.length)history.replaceState(null,'','/#i='+encode());
+    L=['브라우저의 공유 버튼(네모에 위쪽 화살표)을 눌러요.','목록을 내려 홈 화면에 추가를 눌러요.','오른쪽 위 추가를 누르면 끝나요.'];
+  }else if(AND)L=['브라우저 오른쪽 위나 아래의 메뉴 버튼을 눌러요.','홈 화면에 추가 또는 앱 설치를 눌러요.','추가를 누르면 끝나요.'];
+  else if(/Macintosh/.test(UA)&&/Safari/.test(UA)&&!/Chrome|Edg/.test(UA))L=['화면 맨 위 메뉴에서 파일을 눌러요.','Dock에 추가를 눌러요.','추가를 누르면 끝나요.'];
+  else if(/Firefox/.test(UA))L=['Firefox에는 이 기능이 없을 수 있어요.','Chrome이나 Edge에서 이 사이트를 열어 주세요.','열린 화면에서 바탕화면에 추가를 다시 눌러 주세요.'];
+  else L=['주소창 오른쪽 끝의 설치 아이콘을 눌러요.','안 보이면 브라우저 메뉴에서 앱 설치를 찾아요.','설치를 누르면 바탕화면이나 앱 목록에 아이콘이 생겨요.'];
+  var o=$('iS');o.textContent='';L.forEach(function(t){o.append(el('li','',t))});$('dInst').showModal();
+};
+if(/^#i=/.test(location.hash)){
+  if(APP&&!readMine().items.length){var mv=decode(location.hash.slice(3));if(mv&&mv.items.length){mv.items.forEach(function(x,i){x.id='m'+i+Date.now().toString(36)});S=mv;save()}}
+  if(APP)history.replaceState(null,'','/');
 }
 
 /* ── 시작 ── */
